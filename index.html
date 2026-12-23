@@ -16,6 +16,9 @@
 </head>
 <body>
 
+<!-- Scroll progress bar -->
+<div class="scroll-progress" id="scrollProgress"></div>
+
 <!-- ── NAVBAR ── -->
 <header class="top-nav">
   <div class="nav-inner">
@@ -26,16 +29,8 @@
       </div>
       <div>
         <div class="brand-name">RAMA YAFIQ</div>
-        <div class="brand-sub">⚡ PRO SUITE</div>
       </div>
     </a>
-
-    <nav class="nav-links">
-      <button class="nav-btn active" data-nav="home"    onclick="go('home',event)"><i class="fas fa-house-chimney"></i> Home</button>
-      <button class="nav-btn"        data-nav="tools"   onclick="go('tools',event)"><i class="fas fa-cube"></i> Downloader</button>
-      <button class="nav-btn"        data-nav="tutorial"onclick="go('tutorial',event)"><i class="fas fa-play-circle"></i> Tutorial</button>
-      <button class="nav-btn"        data-nav="project" onclick="go('project',event)"><i class="fas fa-fire-flame-curved"></i> Store</button>
-    </nav>
 
     <div class="nav-right">
       <div class="clock-badge">
@@ -49,16 +44,16 @@
   </div>
 </header>
 
-<!-- ── DOCK ── -->
-<div class="dock" id="dock">
+<!-- ── SIDE DOCK (Dynamic Island) ── -->
+<nav class="dock" id="dock" aria-label="Navigasi utama">
   <div class="dock-inner">
-    <button class="dock-btn active" data-section="home"     onclick="go('home',event)"    ><i class="fas fa-house-chimney"></i><span>Home</span></button>
-    <button class="dock-btn"        data-section="tools"    onclick="go('tools',event)"   ><i class="fas fa-wand-magic-sparkles"></i><span>Tools</span></button>
-    <button class="dock-btn"        data-section="tutorial" onclick="go('tutorial',event)"><i class="fas fa-film"></i><span>Tutorial</span></button>
-    <button class="dock-btn"        data-section="project"  onclick="go('project',event)" ><i class="fas fa-layer-group"></i><span>Store</span></button>
+    <button class="dock-btn active" data-section="home"     onclick="go('home',event)"     aria-label="Home"       title="Home"><i class="fas fa-house-chimney"></i></button>
+    <button class="dock-btn"        data-section="tools"    onclick="go('tools',event)"    aria-label="Downloader" title="Downloader"><i class="fas fa-cube"></i></button>
+    <button class="dock-btn"        data-section="tutorial" onclick="go('tutorial',event)" aria-label="Tutorial"   title="Tutorial"><i class="fas fa-play-circle"></i></button>
+    <button class="dock-btn"        data-section="project"  onclick="go('project',event)"  aria-label="Store"      title="Store"><i class="fas fa-fire-flame-curved"></i></button>
     <div class="dock-pill" id="dockPill"></div>
   </div>
-</div>
+</nav>
 
 <!-- ── MAIN ── -->
 <main class="content">
@@ -77,7 +72,7 @@
         <div class="stat-item"><span class="stat-num">1M+</span><span class="stat-label">Creator Reach</span></div>
         <div class="stat-item"><span class="stat-num">100%</span><span class="stat-label">Lossless Quality</span></div>
         <div class="stat-item"><span class="stat-num">0</span><span class="stat-label">Watermark</span></div>
-        <div class="stat-item"><span class="stat-num">8+</span><span class="stat-label">Tutorial Video</span></div>
+        <div class="stat-item"><span class="stat-num">13+</span><span class="stat-label">Tutorial Video</span></div>
       </div>
     </div>
 
@@ -122,7 +117,7 @@
         <div class="creator-metrics">
           <div class="m-item"><span class="m-num">1M+</span><span class="m-label">Followers & Reach</span></div>
           <div class="m-item"><span class="m-num">3+</span><span class="m-label">HQ Downloaders</span></div>
-          <div class="m-item"><span class="m-num">8+</span><span class="m-label">Video Tutorial</span></div>
+          <div class="m-item"><span class="m-num">13+</span><span class="m-label">Video Tutorial</span></div>
           <div class="m-item"><span class="m-num">100%</span><span class="m-label">Original Content</span></div>
         </div>
         <div class="creator-btns">
@@ -222,7 +217,7 @@
       </div>
       <div class="tut-count-badge">
         <span class="sys-dot"></span>
-        <span id="vidCount">8 video tersedia</span>
+        <span id="vidCount">13 video tersedia</span>
       </div>
     </div>
 
@@ -250,7 +245,7 @@
 
     <!-- Result count -->
     <div class="tut-result-row">
-      <span id="vidShowing" class="tut-showing">Menampilkan <strong>8</strong> dari 8 tutorial</span>
+      <span id="vidShowing" class="tut-showing">Menampilkan <strong>13</strong> dari 13 tutorial</span>
     </div>
 
     <!-- Flat grid — all cards, filter via JS -->
@@ -396,6 +391,97 @@
         </div>
       </a>
 
+      <!-- ─ Video Editing ─ -->
+      <a href="https://www.youtube.com/watch?v=rcLx-qUJS6Y&list=PLOAvSFV8ftru5YYUB1qQGmIVMkkw71YRo&index=1" target="_blank" rel="noopener noreferrer"
+         class="video-card" data-cat="editing" data-title="video editing tutorial after effects part 1 ramayafiq playlist">
+        <div class="video-thumb">
+          <img src="https://i.ytimg.com/vi/rcLx-qUJS6Y/hqdefault.jpg" alt="Video Editing Tutorial #1" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('thumb-fallback');" />
+          <div class="video-play"><div class="video-play-btn"><i class="fas fa-play"></i></div></div>
+          <div class="video-yt-badge"><i class="fab fa-youtube"></i> HD</div>
+          <div class="vid-cat-flag editing-flag"><i class="fas fa-film"></i> Video Editing</div>
+        </div>
+        <div class="video-body">
+          <h4 class="video-title">Video Editing Tutorial #1 | RamaYafiq</h4>
+          <p class="video-desc">Modul #1 dari playlist tutorial Video Editing Rama Yafiq di YouTube.</p>
+          <div class="video-footer">
+            <span class="video-author"><i class="fas fa-circle-check"></i> Rama Yafiq</span>
+            <span class="video-watch">Tonton <i class="fas fa-arrow-up-right-from-square"></i></span>
+          </div>
+        </div>
+      </a>
+
+      <a href="https://www.youtube.com/watch?v=8H-iZFlDKoc&list=PLOAvSFV8ftru5YYUB1qQGmIVMkkw71YRo&index=2" target="_blank" rel="noopener noreferrer"
+         class="video-card" data-cat="editing" data-title="video editing tutorial after effects part 2 ramayafiq playlist">
+        <div class="video-thumb">
+          <img src="https://i.ytimg.com/vi/8H-iZFlDKoc/hqdefault.jpg" alt="Video Editing Tutorial #2" loading="lazy" onerror="this.style.display='none';this.parentElement.classList.add('thumb-fallback');" />
+          <div class="video-play"><div class="video-play-btn"><i class="fas fa-play"></i></div></div>
+          <div class="video-yt-badge"><i class="fab fa-youtube"></i> HD</div>
+          <div class="vid-cat-flag editing-flag"><i class="fas fa-film"></i> Video Editing</div>
+        </div>
+        <div class="video-body">
+          <h4 class="video-title">Video Editing Tutorial #2 | RamaYafiq</h4>
+          <p class="video-desc">Modul #2 dari playlist tutorial Video Editing Rama Yafiq di YouTube.</p>
+          <div class="video-footer">
+            <span class="video-author"><i class="fas fa-circle-check"></i> Rama Yafiq</span>
+            <span class="video-watch">Tonton <i class="fas fa-arrow-up-right-from-square"></i></span>
+          </div>
+        </div>
+      </a>
+
+      <a href="https://www.youtube.com/watch?v=62uraZf2XA4&list=PLOAvSFV8ftru5YYUB1qQGmIVMkkw71YRo&index=3" target="_blank" rel="noopener noreferrer"
+         class="video-card" data-cat="editing" data-title="how to make color correction hd in after effects tutorial ramayafiq editing">
+        <div class="video-thumb">
+          <img src="https://i.ytimg.com/vi/62uraZf2XA4/hqdefault.jpg" alt="How to make color correction HD in after effects" loading="lazy" />
+          <div class="video-play"><div class="video-play-btn"><i class="fas fa-play"></i></div></div>
+          <div class="video-yt-badge"><i class="fab fa-youtube"></i> HD</div>
+          <div class="vid-cat-flag editing-flag"><i class="fas fa-film"></i> Video Editing</div>
+        </div>
+        <div class="video-body">
+          <h4 class="video-title">How to make color correction HD in after effects | Tutorial | RamaYafiq</h4>
+          <p class="video-desc">Tutorial membuat color correction tajam dan HD di Adobe After Effects.</p>
+          <div class="video-footer">
+            <span class="video-author"><i class="fas fa-circle-check"></i> Rama Yafiq</span>
+            <span class="video-watch">Tonton <i class="fas fa-arrow-up-right-from-square"></i></span>
+          </div>
+        </div>
+      </a>
+
+      <a href="https://www.youtube.com/watch?v=54A8H2UYYpA&list=PLOAvSFV8ftru5YYUB1qQGmIVMkkw71YRo&index=4" target="_blank" rel="noopener noreferrer"
+         class="video-card" data-cat="editing" data-title="how to create a rounded round particular in after effects tutorial ramayafiq editing">
+        <div class="video-thumb">
+          <img src="https://i.ytimg.com/vi/54A8H2UYYpA/hqdefault.jpg" alt="How to create a rounded round particular in after effects" loading="lazy" />
+          <div class="video-play"><div class="video-play-btn"><i class="fas fa-play"></i></div></div>
+          <div class="video-yt-badge"><i class="fab fa-youtube"></i> HD</div>
+          <div class="vid-cat-flag editing-flag"><i class="fas fa-film"></i> Video Editing</div>
+        </div>
+        <div class="video-body">
+          <h4 class="video-title">How to create a rounded round particular in after effects | Tutorial | RamaYafiq</h4>
+          <p class="video-desc">Panduan membuat efek rounded particular yang estetik di After Effects.</p>
+          <div class="video-footer">
+            <span class="video-author"><i class="fas fa-circle-check"></i> Rama Yafiq</span>
+            <span class="video-watch">Tonton <i class="fas fa-arrow-up-right-from-square"></i></span>
+          </div>
+        </div>
+      </a>
+
+      <a href="https://www.youtube.com/watch?v=G9QRYQnf5U0&list=PLOAvSFV8ftru5YYUB1qQGmIVMkkw71YRo&index=5" target="_blank" rel="noopener noreferrer"
+         class="video-card" data-cat="editing" data-title="tutorial smooth s_shake in after effect ramayafiq editing sapphire shake">
+        <div class="video-thumb">
+          <img src="https://i.ytimg.com/vi/G9QRYQnf5U0/hqdefault.jpg" alt="TUTORIAL SMOOTH S_SHAKE IN AFTER EFFECT" loading="lazy" />
+          <div class="video-play"><div class="video-play-btn"><i class="fas fa-play"></i></div></div>
+          <div class="video-yt-badge"><i class="fab fa-youtube"></i> HD</div>
+          <div class="vid-cat-flag editing-flag"><i class="fas fa-film"></i> Video Editing</div>
+        </div>
+        <div class="video-body">
+          <h4 class="video-title">TUTORIAL SMOOTH S_SHAKE IN AFTER EFFECT | RamaYafiq</h4>
+          <p class="video-desc">Tutorial setting S_Shake halus dan responsif untuk edit viral di After Effects.</p>
+          <div class="video-footer">
+            <span class="video-author"><i class="fas fa-circle-check"></i> Rama Yafiq</span>
+            <span class="video-watch">Tonton <i class="fas fa-arrow-up-right-from-square"></i></span>
+          </div>
+        </div>
+      </a>
+
     </div>
 
     <!-- Empty state (shown via JS when 0 results) -->
@@ -417,101 +503,117 @@
 
     <div class="store-grid">
 
-      <div class="store-card">
+      <a href="https://sociabuzz.com/ramaaayp/p/thank-u-next" target="_blank" rel="noopener noreferrer" class="store-card">
         <div class="store-thumb">
-          <img src="https://storage.sociabuzz.com/storage/files/profile/influencer/ramaaayp/shop/yGXaYewHRAsjT4NuE8pvb1h6OrgJtCSn_thumb.jpg" alt="Thank u Next" />
+          <img src="https://storage.sociabuzz.com/storage/files/profile/influencer/ramaaayp/shop/yGXaYewHRAsjT4NuE8pvb1h6OrgJtCSn.jpg" alt="THANK U, NEXT" loading="lazy" />
           <span class="store-flag hot"><i class="fas fa-fire"></i> Viral</span>
         </div>
         <div class="store-body">
           <div class="store-meta"><span class="store-cat">After Effects</span><span class="store-fmt">.aep + footage</span></div>
-          <h3 class="store-title">Thank u, Next Edit</h3>
-          <p class="store-desc">Project AE dengan transisi smooth, sync audio presisi, dan color grading estetik viral TikTok.</p>
+          <h3 class="store-title">THANK U, NEXT</h3>
+          <p class="store-desc">Project file After Effects lengkap — klik untuk lihat detail dan beli langsung di SociaBuzz.</p>
           <div class="store-row">
-            <div class="price-col"><span class="price-lbl">Harga</span><span class="price-val">Rp 35.000</span></div>
-            <a href="https://sociabuzz.com/ramaaayp/shop" target="_blank" rel="noopener noreferrer" class="btn-buy"><i class="fas fa-cart-shopping"></i> Beli</a>
+            <div class="price-col"><span class="price-lbl">Harga</span><span class="price-val">Rp 30.000</span></div>
+            <span class="btn-buy"><i class="fas fa-cart-shopping"></i> Beli</span>
           </div>
         </div>
-      </div>
+      </a>
 
-      <div class="store-card">
+      <a href="https://sociabuzz.com/ramaaayp/p/lany-you-edit" target="_blank" rel="noopener noreferrer" class="store-card">
         <div class="store-thumb">
-          <img src="https://storage.sociabuzz.com/storage/files/profile/influencer/ramaaayp/shop/iBNMCUYbILs9fXHgR75dvorc8u26mKjD_thumb.png" alt="LANY YOU" />
+          <img src="https://storage.sociabuzz.com/storage/files/profile/influencer/ramaaayp/shop/iBNMCUYbILs9fXHgR75dvorc8u26mKjD.png" alt="LANY - YOU EDIT" loading="lazy" />
           <span class="store-flag best"><i class="fas fa-crown"></i> Best Seller</span>
         </div>
         <div class="store-body">
           <div class="store-meta"><span class="store-cat">After Effects</span><span class="store-fmt">.aep + footage</span></div>
-          <h3 class="store-title">LANY — YOU Edit Project</h3>
-          <p class="store-desc">Template AE terlaris dengan efek kamera 3D, typography glow modern, dan preset velocity siap pakai.</p>
+          <h3 class="store-title">LANY - YOU EDIT</h3>
+          <p class="store-desc">Project file After Effects lengkap — klik untuk lihat detail dan beli langsung di SociaBuzz.</p>
           <div class="store-row">
             <div class="price-col"><span class="price-lbl">Harga</span><span class="price-val">Rp 25.000</span></div>
-            <a href="https://sociabuzz.com/ramaaayp/shop" target="_blank" rel="noopener noreferrer" class="btn-buy"><i class="fas fa-cart-shopping"></i> Beli</a>
+            <span class="btn-buy"><i class="fas fa-cart-shopping"></i> Beli</span>
           </div>
         </div>
-      </div>
+      </a>
 
-      <div class="store-card">
+      <a href="https://sociabuzz.com/ramaaayp/p/taylor-swift-style-ui-style" target="_blank" rel="noopener noreferrer" class="store-card">
         <div class="store-thumb">
-          <img src="https://storage.sociabuzz.com/storage/files/profile/influencer/ramaaayp/shop/WsdUF0Ifn5cablJ3VDRSiQZtYLpj1gym_thumb.jpg" alt="Taylor Swift Style" />
+          <img src="https://storage.sociabuzz.com/storage/files/profile/influencer/ramaaayp/shop/WsdUF0Ifn5cablJ3VDRSiQZtYLpj1gym.jpg" alt="TAYLOR SWIFT - STYLE | UI STYLE" loading="lazy" />
           <span class="store-flag rec"><i class="fas fa-wand-magic-sparkles"></i> Rekomendasi</span>
         </div>
         <div class="store-body">
           <div class="store-meta"><span class="store-cat">After Effects</span><span class="store-fmt">.aep + footage</span></div>
-          <h3 class="store-title">Taylor Swift — STYLE</h3>
-          <p class="store-desc">Project cinematic dengan style clean, color balance tajam, dan shake effects khas editor pro.</p>
+          <h3 class="store-title">TAYLOR SWIFT - STYLE | UI STYLE</h3>
+          <p class="store-desc">Project file After Effects lengkap — klik untuk lihat detail dan beli langsung di SociaBuzz.</p>
           <div class="store-row">
             <div class="price-col"><span class="price-lbl">Harga</span><span class="price-val">Rp 25.000</span></div>
-            <a href="https://sociabuzz.com/ramaaayp/shop" target="_blank" rel="noopener noreferrer" class="btn-buy"><i class="fas fa-cart-shopping"></i> Beli</a>
+            <span class="btn-buy"><i class="fas fa-cart-shopping"></i> Beli</span>
           </div>
         </div>
-      </div>
+      </a>
 
-      <div class="store-card">
+      <a href="https://sociabuzz.com/ramaaayp/p/hanni-newjeans-edit" target="_blank" rel="noopener noreferrer" class="store-card">
         <div class="store-thumb">
-          <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&h=400&fit=crop" alt="Extension Speed Pro" />
-          <span class="store-flag pro"><i class="fas fa-code"></i> Extension</span>
+          <img src="https://storage.sociabuzz.com/storage/files/profile/influencer/ramaaayp/shop/64VnYOAvEReFXcjzM7iuBqhPaNldktZm.png" alt="HANNI NEWJEANS EDIT" loading="lazy" />
+          <span class="store-flag hot"><i class="fas fa-fire"></i> Edit</span>
         </div>
         <div class="store-body">
-          <div class="store-meta"><span class="store-cat">Extension AE</span><span class="store-fmt">.zip + .jsx</span></div>
-          <h3 class="store-title">Extension Speed Pro CC2021+</h3>
-          <p class="store-desc">Extension yang otomatis mengoptimasi keyframe velocity AE — animasi 5× lebih cepat.</p>
+          <div class="store-meta"><span class="store-cat">After Effects</span><span class="store-fmt">.aep + footage</span></div>
+          <h3 class="store-title">HANNI NEWJEANS EDIT</h3>
+          <p class="store-desc">Project file After Effects lengkap — klik untuk lihat detail dan beli langsung di SociaBuzz.</p>
           <div class="store-row">
-            <div class="price-col"><span class="price-lbl">Lisensi</span><span class="price-val">Rp 75.000</span></div>
-            <a href="https://sociabuzz.com/ramaaayp/shop" target="_blank" rel="noopener noreferrer" class="btn-buy"><i class="fas fa-cart-shopping"></i> Beli</a>
+            <div class="price-col"><span class="price-lbl">Harga</span><span class="price-val">Rp 20.000</span></div>
+            <span class="btn-buy"><i class="fas fa-cart-shopping"></i> Beli</span>
           </div>
         </div>
-      </div>
+      </a>
 
-      <div class="store-card coming">
+      <a href="https://sociabuzz.com/ramaaayp/p/the-frog" target="_blank" rel="noopener noreferrer" class="store-card">
         <div class="store-thumb">
-          <img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?w=600&h=400&fit=crop" alt="Shake Preset" />
-          <span class="store-flag soon"><i class="fas fa-clock"></i> Coming Soon</span>
+          <img src="https://storage.sociabuzz.com/storage/files/profile/influencer/ramaaayp/shop/QsNOjnyJUduCh8zBrDxRYG42IWLa3kgE.png" alt="THE FROG" loading="lazy" />
+          <span class="store-flag pro"><i class="fas fa-film"></i> Project</span>
         </div>
         <div class="store-body">
-          <div class="store-meta"><span class="store-cat">Master Preset</span><span class="store-fmt">.ffx Bundle</span></div>
-          <h3 class="store-title">Ultimate Shake & Glow Pack</h3>
-          <p class="store-desc">Preset shake, twitch, dan optical glow premium dalam format .ffx untuk workflow instan.</p>
+          <div class="store-meta"><span class="store-cat">After Effects</span><span class="store-fmt">.aep + footage</span></div>
+          <h3 class="store-title">THE FROG</h3>
+          <p class="store-desc">Project file After Effects lengkap — klik untuk lihat detail dan beli langsung di SociaBuzz.</p>
           <div class="store-row">
-            <div class="price-col"><span class="price-lbl">Status</span><span class="price-val soon-txt">Coming Soon</span></div>
-            <button class="btn-locked" disabled><i class="fas fa-lock"></i> Segera</button>
+            <div class="price-col"><span class="price-lbl">Harga</span><span class="price-val">Rp 25.000</span></div>
+            <span class="btn-buy"><i class="fas fa-cart-shopping"></i> Beli</span>
           </div>
         </div>
-      </div>
+      </a>
 
-      <div class="store-card coming">
+      <a href="https://sociabuzz.com/ramaaayp/p/can-this-love-be-translated-v2" target="_blank" rel="noopener noreferrer" class="store-card">
         <div class="store-thumb">
-          <img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=600&h=400&fit=crop" alt="LUTs Pack" />
-          <span class="store-flag soon"><i class="fas fa-clock"></i> Coming Soon</span>
+          <img src="https://storage.sociabuzz.com/storage/files/profile/influencer/ramaaayp/shop/5bIGUYr4WajZHOLyKAdhNEzSoRV31leC.jpg" alt="Can this love be translated v2" loading="lazy" />
+          <span class="store-flag rec"><i class="fas fa-star"></i> V2</span>
         </div>
         <div class="store-body">
-          <div class="store-meta"><span class="store-cat">Color Grading</span><span class="store-fmt">.dng + .cube</span></div>
-          <h3 class="store-title">Moody Cyber & Film LUTs Pack</h3>
-          <p class="store-desc">Preset warna film look dan tone cyber untuk Premiere Pro, DaVinci Resolve, dan Lightroom Mobile.</p>
+          <div class="store-meta"><span class="store-cat">After Effects</span><span class="store-fmt">.aep + footage</span></div>
+          <h3 class="store-title">Can this love be translated v2</h3>
+          <p class="store-desc">Project file After Effects lengkap — klik untuk lihat detail dan beli langsung di SociaBuzz.</p>
           <div class="store-row">
-            <div class="price-col"><span class="price-lbl">Status</span><span class="price-val soon-txt">Coming Soon</span></div>
-            <button class="btn-locked" disabled><i class="fas fa-lock"></i> Segera</button>
+            <div class="price-col"><span class="price-lbl">Harga</span><span class="price-val">Rp 25.000</span></div>
+            <span class="btn-buy"><i class="fas fa-cart-shopping"></i> Beli</span>
           </div>
         </div>
-      </div>
+      </a>
+
+      <a href="https://sociabuzz.com/ramaaayp/p/angostura-kenshi-edit-part-12" target="_blank" rel="noopener noreferrer" class="store-card">
+        <div class="store-thumb">
+          <img src="https://storage.sociabuzz.com/storage/files/profile/influencer/ramaaayp/shop/MEWHTf9ANv6c23lOb1GJDPtqmejsRhdI.jpg" alt="ANGOSTURA KENSHI EDIT PART 1&2" loading="lazy" />
+          <span class="store-flag best"><i class="fas fa-bolt"></i> Part 1&amp;2</span>
+        </div>
+        <div class="store-body">
+          <div class="store-meta"><span class="store-cat">After Effects</span><span class="store-fmt">.aep + footage</span></div>
+          <h3 class="store-title">ANGOSTURA KENSHI EDIT PART 1&amp;2</h3>
+          <p class="store-desc">Project file After Effects lengkap — klik untuk lihat detail dan beli langsung di SociaBuzz.</p>
+          <div class="store-row">
+            <div class="price-col"><span class="price-lbl">Harga</span><span class="price-val">Rp 35.000</span></div>
+            <span class="btn-buy"><i class="fas fa-cart-shopping"></i> Beli</span>
+          </div>
+        </div>
+      </a>
 
     </div>
   </section>
