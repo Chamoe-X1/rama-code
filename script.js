@@ -4,37 +4,120 @@
  */
 
 // ── Navigation ──
+const PAGE_ORDER = ['home', 'tools', 'tutorial', 'project'];
+let currentPageId = 'home';
+let scrollObserver = null;
+
+function setupScrollReveal(section) {
+  if (!section) return;
+  const targets = section.querySelectorAll(
+    '.hero-eyebrow, .hero-title, .hero-desc, .stats-row, .section-label, ' +
+    '.social-chip, .creator-card, .sec-header, .search-wrap, .tool-card, ' +
+    '.tut-header, .tut-filter-bar, .tut-result-row, .video-card, .store-card'
+  );
+
+  // Clean old observer for smooth re-trigger on every tab open
+  if (scrollObserver) scrollObserver.disconnect();
+
+  // Reset classes so animation plays again whenever entering a tab
+  targets.forEach((el, idx) => {
+    el.classList.remove('in-view');
+    el.classList.add('scroll-reveal');
+    el.style.setProperty('--sd', Math.min((idx % 6) * 65, 340) + 'ms');
+  });
+
+  // Fallback if IntersectionObserver isn't supported
+  if (!('IntersectionObserver' in window)) {
+    targets.forEach(el => el.classList.add('in-view'));
+    return;
+  }
+
+  scrollObserver = new IntersectionObserver(
+    entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+        }
+      });
+    },
+    { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
+  );
+
+  // Observe every target; force-reveal those already visible right away
+  requestAnimationFrame(() => {
+    const vh = window.innerHeight || document.documentElement.clientHeight;
+    targets.forEach((el, idx) => {
+      scrollObserver.observe(el);
+      const rect = el.getBoundingClientRect();
+      if (rect.top < vh * 0.96 && rect.bottom > 0) {
+        setTimeout(() => el.classList.add('in-view'), Math.min(idx * 55, 380));
+      }
+    });
+  });
+}
+
+function updateScrollProgress() {
+  const bar = document.getElementById('scrollProgress');
+  if (!bar) return;
+  const scrollTop = window.scrollY || document.documentElement.scrollTop;
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+  bar.style.width = pct.toFixed(1) + '%';
+}
+
 function go(id, event) {
   if (event) event.preventDefault();
+  if (id === currentPageId && document.getElementById(id)?.classList.contains('active')) {
+    return;
+  }
 
-  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const prevIdx = PAGE_ORDER.indexOf(currentPageId);
+  const nextIdx = PAGE_ORDER.indexOf(id);
+  const dirClass = nextIdx >= prevIdx ? 'slide-down' : 'slide-up';
+
+  document.querySelectorAll('.page').forEach(p => {
+    p.classList.remove('active', 'slide-down', 'slide-up', 'is-entering');
+  });
+
   const target = document.getElementById(id);
-  if (target) target.classList.add('active');
+  if (target) {
+    void target.offsetWidth;
+    target.classList.add('active', dirClass);
+    setupScrollReveal(target);
+  }
+
+  currentPageId = id;
 
   document.querySelectorAll('.nav-btn').forEach(b =>
     b.classList.toggle('active', b.dataset.nav === id)
   );
-  document.querySelectorAll('.dock-btn').forEach(b =>
-    b.classList.toggle('active', b.dataset.section === id)
-  );
+  document.querySelectorAll('.dock-btn').forEach(b => {
+    const isActive = b.dataset.section === id;
+    b.classList.remove('active');
+    if (isActive) {
+      void b.offsetWidth;
+      b.classList.add('active');
+    }
+  });
 
   const activeTab = document.querySelector(`.dock-btn[data-section="${id}"]`);
   if (activeTab) updatePill(activeTab);
 
   window.scrollTo({ top: 0, behavior: 'smooth' });
+  setTimeout(updateScrollProgress, 120);
 
   if (id === 'project' && typeof confetti === 'function') {
     confetti({ particleCount: 30, spread: 55, origin: { y: 0.88 }, colors: ['#06b6d4','#6366f1','#ec4899'] });
   }
 }
 
-// ── Dock pill ──
+// ── Side dock pill (vertical) ──
 function updatePill(tab) {
   const pill = document.getElementById('dockPill');
   if (!pill || !tab) return;
   requestAnimationFrame(() => {
-    pill.style.left  = tab.offsetLeft + 'px';
-    pill.style.width = tab.offsetWidth + 'px';
+    pill.style.top    = tab.offsetTop + 'px';
+    pill.style.height = tab.offsetHeight + 'px';
   });
 }
 
@@ -51,8 +134,18 @@ function filterVideos() {
     const matchCat  = cat === 'all' || cardCat === cat;
     const matchQ    = !q || titleData.includes(q);
     const show      = matchCat && matchQ;
-    card.style.display = show ? '' : 'none';
-    if (show) visible++;
+    if (show) {
+      if (card.style.display === 'none') {
+        card.classList.remove('filter-in');
+        void card.offsetWidth;
+        card.classList.add('filter-in');
+      }
+      card.classList.add('in-view');
+      card.style.display = '';
+      visible++;
+    } else {
+      card.style.display = 'none';
+    }
   });
 
   const total = cards.length;
@@ -120,6 +213,16 @@ document.addEventListener('DOMContentLoaded', () => {
     setTimeout(() => updatePill(initTab), 60);
     setTimeout(() => updatePill(initTab), 300);
   }
+
+  // Trigger scroll-reveal on initial active page
+  const initPage = document.querySelector('.page.active');
+  if (initPage) {
+    currentPageId = initPage.id || 'home';
+    setupScrollReveal(initPage);
+  }
+
+  updateScrollProgress();
+  window.addEventListener('scroll', updateScrollProgress, { passive: true });
 
   const onResize = () => {
     const t = document.querySelector('.dock-btn.active');
