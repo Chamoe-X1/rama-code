@@ -682,6 +682,50 @@
   </div>
 </div>
 
+<!-- ── MUSIC DYNAMIC ISLAND (Spotify) ── -->
+<div class="music-island" id="musicIsland" aria-label="Spotify Music Player">
+  <button type="button" class="mi-pill" id="miToggle" onclick="toggleMusicIsland(event)" aria-expanded="false" aria-controls="miPanel">
+    <img src="https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da8418266f3c9d633ac66e6fbe57" alt="Luck" class="mi-cover" />
+    <div class="mi-meta">
+      <span class="mi-title">Luck</span>
+      <span class="mi-sub"><i class="fab fa-spotify"></i> Spotify Playlist</span>
+    </div>
+    <div class="mi-eq" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </div>
+    <span class="mi-chevron"><i class="fas fa-chevron-up"></i></span>
+  </button>
+
+  <div class="mi-panel" id="miPanel" aria-hidden="true">
+    <div class="mi-panel-head">
+      <img src="https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da8418266f3c9d633ac66e6fbe57" alt="Luck" class="mi-cover-sm" />
+      <div class="mi-panel-info">
+        <span class="mi-panel-title">Luck</span>
+        <span class="mi-panel-sub"><i class="fab fa-spotify"></i> Spotify Playlist</span>
+      </div>
+      <a href="https://open.spotify.com/playlist/4GdFO0dywyVnHlVhHSZgpb?si=UBGD-UTIRQ257H15h_7rAg" target="_blank" rel="noopener noreferrer" class="mi-ext" title="Buka di Spotify" aria-label="Buka di Spotify">
+        <i class="fas fa-arrow-up-right-from-square"></i>
+      </a>
+      <button type="button" class="mi-close" onclick="toggleMusicIsland(event, false)" title="Perkecil" aria-label="Perkecil player">
+        <i class="fas fa-chevron-down"></i>
+      </button>
+    </div>
+    <div class="mi-frame-wrap">
+      <iframe
+        title="Spotify Playlist Luck"
+        style="border-radius:12px"
+        src="https://open.spotify.com/embed/playlist/4GdFO0dywyVnHlVhHSZgpb?utm_source=generator&theme=0"
+        width="100%"
+        height="352"
+        frameborder="0"
+        allowfullscreen=""
+        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+        loading="lazy">
+      </iframe>
+    </div>
+  </div>
+</div>
+
 <script src="script.js"></script>
 </body>
 </html>
