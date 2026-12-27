@@ -1,0 +1,6 @@
+# robots.txt for Rama Yafiq Official Website (ramayafiq)
+User-agent: *
+Allow: /
+
+# Sitemaps
+Sitemap: https://ramayafiq.netlify.app/sitemap.xml
