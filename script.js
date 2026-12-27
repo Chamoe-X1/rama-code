@@ -202,6 +202,39 @@ function detectDevice() {
   if (el) el.textContent = name + ' · Online';
 }
 
+// ── Music Dynamic Island (Spotify) ──
+function toggleMusicIsland(event, forceState) {
+  if (event) event.stopPropagation();
+  const island = document.getElementById('musicIsland');
+  const toggle = document.getElementById('miToggle');
+  const panel = document.getElementById('miPanel');
+  if (!island || !toggle || !panel) return;
+
+  const willOpen = typeof forceState === 'boolean'
+    ? forceState
+    : !island.classList.contains('is-open');
+
+  island.classList.toggle('is-open', willOpen);
+  toggle.setAttribute('aria-expanded', String(willOpen));
+  panel.setAttribute('aria-hidden', String(!willOpen));
+}
+
+document.addEventListener('click', e => {
+  const island = document.getElementById('musicIsland');
+  if (island && island.classList.contains('is-open') && !island.contains(e.target)) {
+    toggleMusicIsland(null, false);
+  }
+});
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    const island = document.getElementById('musicIsland');
+    if (island && island.classList.contains('is-open')) {
+      toggleMusicIsland(null, false);
+    }
+  }
+});
+
 // ── Init ──
 document.addEventListener('DOMContentLoaded', () => {
   updateClock();
